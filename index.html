@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=GFS+Didot&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400&family=Piazzolla:ital,wght@0,400;0,500;1,400;1,500&family=Ysabeau+Office:wght@400;500;600&family=Alegreya:ital,wght@0,500;1,500&family=Alegreya+Sans:wght@400;500;700&family=Brygada+1918:ital,wght@0,500;1,500&family=Commissioner:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--ol:#2f3a2b;--sa:#c5cbb3;--pa:#f4efe6;--cl:#1f4747;--on:#fff;--ce:#1f4747;--sans:Manrope,system-ui,sans-serif;--hw:500;--ho:#d9a24a;--li:#e7ded0;--mo:#5f6a4e;--card:#fbf8f2;--hero:#c5cbb3;--ser:'Cormorant',Georgia,serif}
+:root{color-scheme:light;--ol:#2f3a2b;--sa:#c5cbb3;--pa:#f4efe6;--cl:#1f4747;--on:#fff;--ce:#1f4747;--sans:Manrope,system-ui,sans-serif;--hw:500;--ho:#d9a24a;--li:#e7ded0;--mo:#5f6a4e;--card:#fbf8f2;--hero:#1f4747;--band:#143434;--ser:'Cormorant',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 h2,h3,h4,summary,blockquote{text-wrap:balance}h1,p,li,dd,label,span{text-wrap:pretty}
@@ -248,11 +248,11 @@ const st=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},gt=k=>{try{return loc
 function setP(k){const p=PAL[k];if(!p)return;rt.setProperty('--cl',p.cl);rt.setProperty('--on',p.on);rt.setProperty('--ce',p.ce);document.querySelectorAll('#tc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));st('at-pal',k)}
 function setF(k){const f=FON[k];if(!f)return;rt.setProperty('--ser',f.ser);rt.setProperty('--sans',f.sans);rt.setProperty('--hw',f.hw);document.querySelectorAll('#tf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));st('at-font',k)}
 const HER={paper:['#f4efe6',0,'#2f3a2b'],sage:['#c5cbb3',0,'#5f6a4e'],linen:['#e7ded0',0,'#7a6f5c'],moss:['#5f6a4e',1,'#2f3a2b'],olive:['#2f3a2b',1,'#5f6a4e'],ink:['#1f4747',1,'#143434']};
-function setH(k){const h=HER[k];if(!h)return;rt.setProperty('--hero',h[0]);rt.setProperty('--band',h[2]);document.documentElement.classList.toggle('hdk',!!h[1]);document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===k));st('at-hero',k)}
+function setH(k){const h=HER[k];if(!h)return;rt.setProperty('--hero',h[0]);rt.setProperty('--band',h[2]);document.documentElement.classList.toggle('hdk',!!h[1]);document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===k));st('at-hero2',k)}
 document.getElementById('th').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setH(b.dataset.h)});
 document.getElementById('tc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(b.dataset.p)});
 document.getElementById('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f)});
-setP(gt('at-pal')||'ink');setH(gt('at-hero')||'sage');setF(gt('at-font')||'f1');
+setP(gt('at-pal')||'ink');setH(gt('at-hero2')||'ink');setF(gt('at-font')||'f1');
 const hd=document.getElementById('hd'),mb=document.getElementById('mb'),nv=document.getElementById('nv');
 addEventListener('scroll',()=>{hd.classList.toggle('s',scrollY>8);document.documentElement.classList.toggle('tp',scrollY<=8)},{passive:true});
 mb.addEventListener('click',()=>{const o=nv.classList.toggle('op');mb.setAttribute('aria-expanded',o)});
